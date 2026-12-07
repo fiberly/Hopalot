@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Jump Rope Tracker — Make every jump count</title>
+    <meta name="description" content="Meet Jump Rope Tracker for iPhone and Apple Watch. Track your workouts, build a streak, and see your progress.">
+    <style>
+      * {
+        box-sizing: border-box
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overscroll-behavior-y: none
+      }
+
+      body {
+        margin: 0;
+        overscroll-behavior-y: none;
+        background: #f6f7f3;
+        color: #18241d;
+        font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+        line-height: 1.65
+      }
+
+      a {
+        color: inherit
+      }
+
+      nav,main,footer {
+        max-width: 1160px;
+        margin: auto;
+        padding: 24px
+      }
+
+      nav,footer {
+        max-width: none;
+        width: 100%
+      }
+
+      nav {
+        padding-left: max(24px,calc((100% - 1160px)/2 + 24px));
+        padding-right: max(24px,calc((100% - 1160px)/2 + 24px))
+      }
+
+      footer {
+        padding-left: max(24px,calc((100% - 1160px)/2 + 24px));
+        padding-right: max(24px,calc((100% - 1160px)/2 + 24px))
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        background: linear-gradient(135deg,rgba(255,255,255,.82),rgba(246,247,243,.76));
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        border-bottom: 1px solid rgba(255,255,255,.7);
+        box-shadow: 0 8px 28px rgba(24,36,29,.06),inset 0 1px 0 rgba(255,255,255,.85)
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        font-weight: 800;
+        text-decoration: none;
+        font-size: 20px;
+        letter-spacing: -.7px;
+        white-space: nowrap
+      }
+
+      .brand img {
+        flex: none;
+        border-radius: 9px;
+        opacity: 0;
+        transform: translateY(7px) scale(.82)
+      }
+
+      .brand span {
+        transform: translateX(-48px)
+      }
+
+      .brand img,.brand span,.hero-icon {
+        transition: opacity .24s ease,transform .32s cubic-bezier(.2,.75,.25,1)
+      }
+
+      .hero-icon-in-nav .brand img {
+        opacity: 1;
+        transform: none
+      }
+
+      .hero-icon-in-nav .brand span {
+        transform: none
+      }
+
+      nav .links {
+        display: flex;
+        align-items: center;
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px;
+        min-width: 0;
+        font-size: 14px
+      }
+
+      nav a {
+        text-decoration: none
+      }
+
+      .links>a {
+        display: inline-flex;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        height: 40px;
+        min-width: 120px;
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid #dce2d8;
+        border-radius: 10px;
+        background: #fff;
+        color: #18241d;
+        transition: background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease
+      }
+
+      .links>a:hover,.links>a:focus-visible {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+        transform: translateY(-1px)
+      }
+
+      .appstore-status {
+        display: inline-flex;
+        flex: 0 0 120px;
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+        width: 120px;
+        height: 40px;
+        color: #4b524c;
+        font-size: 12px;
+        line-height: 1.25
+      }
+
+      .appstore-status span {
+        position: absolute;
+        top: calc(100% + 4px);
+        inset-inline: 0;
+        text-align: center
+      }
+
+      .appstore-status img {
+        display: block;
+        width: 120px;
+        height: 40px;
+        border-radius: 5px;
+        filter: grayscale(1) opacity(.55)
+      }
+
+      .links>a.legal-link {
+        width: auto;
+        min-width: 120px;
+        max-width: none;
+        padding-left: 14px;
+        padding-right: 14px;
+        white-space: nowrap
+      }
+
+      @media(max-width:750px) {
+        nav {
+          align-items: flex-start;
+          flex-wrap: wrap
+        }
+        .brand {
+          flex: 1 0 100%
+        }
+        nav .links {
+          display: grid;
+          grid-template-columns: repeat(2,120px);
+          justify-content: center;
+          width: 100%;
+          gap: 8px!important
+        }
+        .links>a {
+          width: 120px;
+          min-width: 120px;
+          max-width: 120px;
+          height: 40px;
+          padding: 0 8px
+        }
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+        align-items: center;
+        gap: clamp(32px,5vw,64px);
+        padding: 65px 0 90px
+      }
+
+      .hero-copy {
+        container-type: inline-size
+      }
+
+      .hero-icon {
+        justify-self: center;
+        width: min(65%, 260px);
+        height: auto;
+        border-radius: 23%;
+        box-shadow: 0 10px 24px #20331d30
+      }
+
+      .hero-icon-in-nav .hero-icon {
+        opacity: 0;
+        transform: translateY(-12px) scale(.82)
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: #617347
+      }
+
+      h1 {
+        min-width: 0;
+        font-size: clamp(30px,12cqi,72px);
+        line-height: 1.03;
+        letter-spacing: -4px;
+        margin: 24px 0
+      }
+
+      h1 em {
+        font-style: normal;
+        color: #65832d
+      }
+
+      .intro {
+        font-size: 19px;
+        color: #647067;
+        max-width: 490px
+      }
+
+      .button {
+        display: inline-flex;
+        background: #1c2d23;
+        color: white;
+        padding: 15px 24px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        margin: 18px 0 8px
+      }
+
+      .small {
+        font-size: 12px;
+        color: #69736c
+      }
+
+      .section-head {
+        max-width: 620px;
+        margin: 35px 0
+      }
+
+      h2 {
+        font-size: clamp(30px,4vw,45px);
+        line-height: 1.14;
+        letter-spacing: -1.7px;
+        margin: 12px 0 18px
+      }
+
+      .muted {
+        color: #69736c
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 24px
+      }
+
+      .feature {
+        border: 1px solid #e0e5db;
+        border-radius: 26px;
+        background: white;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column
+      }
+
+      .copy {
+        padding: 32px 36px 18px
+      }
+
+      .number {
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: #74825c;
+        font-weight: 700
+      }
+
+      .feature h3 {
+        font-size: 26px;
+        letter-spacing: -.8px;
+        margin: 10px 0
+      }
+
+      .feature p {
+        color: #69736c;
+        margin: 8px 0
+      }
+
+      .preview {
+        margin: 12px 24px 0;
+        background: #edf0e6;
+        border-radius: 20px 20px 0 0;
+        padding: 24px 24px 0;
+        text-align: center;
+        min-height: 280px;
+        max-height: 520px;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 14px
+      }
+
+      .preview img {
+        width: min(245px,100%);
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        object-position: top;
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 12px 30px #0002
+      }
+
+      .history-preview,.setup-preview {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 14px
+      }
+
+      .history-preview img,.setup-preview img {
+        width: min(42%,245px)
+      }
+
+      .setup-phone-placeholder {
+        box-sizing: border-box;
+        width: min(42%,195px);
+        height: 330px;
+        min-height: 0;
+        margin: 0;
+        border: 9px solid #101010;
+        border-radius: 38px;
+        background: #f4f5f1;
+        box-shadow: 0 12px 28px #0003;
+        flex: 0 1 195px
+      }
+
+      .history-gallery {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 10px
+      }
+
+      .history-gallery img {
+        width: calc((100% - 20px)/3);
+        max-width: 160px;
+        max-height: 470px;
+        object-fit: contain;
+        object-position: top;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 10px 24px #0002
+      }
+
+      .achievements-preview {
+        min-height: 455px
+      }
+
+      .achievements-preview img {
+        box-sizing: border-box;
+        width: min(195px,70%);
+        height: 410px;
+        object-fit: cover;
+        object-position: top;
+        border: 9px solid #101010;
+        border-radius: 38px;
+        background: #050505;
+        box-shadow: 0 14px 30px #0004
+      }
+
+      .custom-workouts-preview {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding: 20px 20px 24px;
+        overflow: visible;
+        align-items: center
+      }
+
+      .custom-workouts-preview img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        border-radius: 18px;
+        box-shadow: 0 10px 24px #0002
+      }
+
+      .feature:nth-child(2) .preview {
+        background: #e5eaf0
+      }
+
+      .feature:nth-child(3) .preview {
+        background: #f2eada
+      }
+
+      .feature:nth-child(4) .preview {
+        background: #e6e8e2
+      }
+
+      .caption {
+        font-size: 11px;
+        color: #7c8378;
+        text-align: center;
+        margin: 10px
+      }
+
+      .cta {
+        margin: 80px 0 30px;
+        padding: 55px;
+        border-radius: 28px;
+        background: #1c2d23;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px
+      }
+
+      .cta p {
+        color: #c2cdbf
+      }
+
+      .cta .button {
+        background: #d8f67a;
+        color: #1c2d23;
+        white-space: nowrap;
+        transition: background-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease
+      }
+
+      .cta .button:hover,.cta .button:focus-visible {
+        background: #fff;
+        color: #111;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(0,0,0,.2)
+      }
+
+      footer {
+        border-top: 1px solid #dfe4d9;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #69736c;
+        gap: 24px
+      }
+
+      footer div {
+        display: flex;
+        gap: 20px
+      }
+
+      .policy-card {
+        display: none;
+        background: #f6f7f3;
+        border: 0;
+        border-radius: 0;
+        padding: 20px 24px 80px;
+        margin: 0;
+        max-width: none
+      }
+
+      .policy-card:target {
+        display: block;
+        min-height: 100vh
+      }
+
+      .policy-card h2 {
+        font-size: 30px
+      }
+
+      .policy-card h3 {
+        font-size: 18px
+      }
+
+      .policy-card:target .card-content {
+        max-width: 760px;
+        margin: 0 auto
+      }
+
+      .policy-close-row {
+        text-align: right
+      }
+
+      .policy-card:target .policy-close-row {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        justify-content: flex-end;
+        max-width: 760px;
+        margin: 0 auto 8px;
+        padding: 8px 0;
+        background: #f6f7f3
+      }
+
+      .close-btn {
+        text-decoration: none;
+        font-size: 14px
+      }
+
+      .policy-card:target .close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid #dce2d8;
+        border-radius: 10px;
+        background: #fff;
+        font-weight: 600
+      }
+
+      .policy-card:target .close-btn:hover,.policy-card:target .close-btn:focus-visible {
+        background: #111;
+        color: #fff;
+        border-color: #111
+      }
+
+      body:has(.policy-card:target) main {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 0
+      }
+
+      body:has(.policy-card:target) nav,body:has(.policy-card:target) footer,body:has(#privacy-policy:target) main>:not(#privacy-policy),body:has(#terms-of-service:target) main>:not(#terms-of-service) {
+        display: none
+      }
+
+      .legal-note {
+        font-size: 12px;
+        max-width: 750px;
+        color: #7b837a;
+        margin: 25px auto;
+        text-align: center
+      }
+
+      a:focus-visible {
+        outline: 3px solid #769a38;
+        outline-offset: 5px
+      }
+
+      @media(max-width:750px) {
+        nav .links {
+          gap: 14px
+        }
+        nav .links a:first-child {
+          display: none
+        }
+        .hero {
+          grid-template-columns: minmax(0,1fr);
+          gap: 40px;
+          padding: 35px 0 55px
+        }
+        h1 {
+          letter-spacing: -2.5px
+        }
+        .features {
+          grid-template-columns: 1fr
+        }
+        .copy {
+          padding: 26px
+        }
+        .cta {
+          padding: 30px;
+          display: block
+        }
+        footer {
+          flex-direction: column
+        }
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+        .brand img,.brand span,.hero-icon {
+          transition: none
+        }
+        html {
+          scroll-behavior: auto
+        }
+      }
+
+      .devices {
+        margin: 75px 0
+      }
+
+      .device-grid {
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 18px
+      }
+
+      .device-card {
+        padding: 28px 20px;
+        background: white;
+        border: 1px solid #e0e5db;
+        border-radius: 22px;
+        text-align: center
+      }
+
+      .device-card h3 {
+        font-size: 21px;
+        letter-spacing: -.5px;
+        margin: 22px 0 4px
+      }
+
+      .device-card p {
+        font-size: 13px;
+        color: #69736c;
+        margin: 0
+      }
+
+      @media(max-width:750px) {
+        nav .links {
+          display: grid;
+          grid-template-columns: repeat(2,120px);
+          justify-content: center;
+          width: 100%;
+          gap: 8px!important
+        }
+        nav .links a:first-child {
+          display: inline-flex
+        }
+        .links>a {
+          width: 120px;
+          min-width: 120px;
+          max-width: 120px;
+          height: 40px
+        }
+        .device-grid {
+          grid-template-columns: repeat(2,minmax(0,1fr))
+        }
+      }
+
+      @media(max-width:380px) {
+        .device-grid {
+          grid-template-columns: 1fr
+        }
+      }
+
+      .screenshot-slideshow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+      }
+
+      .screenshot-slideshow img {
+        grid-area: 1 / 1;
+      }
+
+      .history-slideshow img:not(:first-child) {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .history-slideshow img {
+          animation: history-shot-fade 20s infinite linear;
+        }
+
+        .history-slideshow img:nth-child(2) { animation-delay: -16s }
+        .history-slideshow img:nth-child(3) { animation-delay: -12s }
+        .history-slideshow img:nth-child(4) { animation-delay: -8s }
+        .history-slideshow img:nth-child(5) { animation-delay: -4s }
+      }
+
+      @keyframes history-shot-fade {
+        0%, 17%, 100% { opacity: 1 }
+        20%, 97% { opacity: 0 }
+      }
+
+      .custom-workouts-slideshow img:nth-child(2) {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .custom-workouts-slideshow img {
+          animation: shot-fade-two 8s infinite;
+        }
+
+        .custom-workouts-slideshow img:nth-child(2) {
+          animation-delay: 4s;
+        }
+      }
+
+      @keyframes shot-fade-two {
+        0%,6% {
+          opacity: 0
+        }
+        12%,40% {
+          opacity: 1
+        }
+        47%,100% {
+          opacity: 0
+        }
+      }
+
+      @media(max-width:750px) {
+        nav .links .appstore-status {
+          order: 1
+        }
+        .links>a.legal-link {
+          order: 2;
+          grid-column: 1 / -1;
+          width: 100%;
+          min-width: 0;
+          max-width: none;
+          padding: 0 12px;
+          white-space: nowrap
+        }
+      }
+
+      .nav-check,.nav-toggle {
+        display: none
+      }
+
+      .nav-toggle {
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 40px;
+        margin: 0;
+        padding: 0;
+        border: 1px solid #dce2d8;
+        border-radius: 10px;
+        background: #fff;
+        color: #18241d;
+        cursor: pointer
+      }
+
+      .nav-toggle:hover {
+        background: #111;
+        color: #fff;
+        border-color: #111
+      }
+
+      .nav-check:focus-visible+.nav-toggle {
+        outline: 3px solid #769a38;
+        outline-offset: 5px
+      }
+
+      .nav-toggle-bars {
+        display: grid;
+        gap: 5px;
+        width: 18px
+      }
+
+      .nav-toggle-bars span {
+        display: block;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform .2s ease,opacity .2s ease
+      }
+
+      .nav-toggle-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+        white-space: nowrap;
+        border: 0
+      }
+
+      .nav-toggle-close {
+        display: none
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+        .nav-toggle-bars span {
+          transition: none
+        }
+      }
+
+      @media(max-width:750px) {
+        nav {
+          align-items: center;
+          flex-wrap: nowrap
+        }
+        .brand {
+          flex: 1 1 auto
+        }
+        .nav-check {
+          display: block;
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: 0;
+          padding: 0;
+          opacity: 0
+        }
+        .nav-toggle {
+          display: inline-flex;
+          flex: 0 0 auto
+        }
+        nav .links {
+          display: none
+        }
+        nav:has(.nav-check:checked) .links {
+          display: flex;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: flex-start;
+          gap: 8px!important;
+          width: auto;
+          margin: 0;
+          padding: 8px max(24px,calc((100% - 1160px)/2 + 24px)) 16px;
+          background: #f6f7f3;
+          border-bottom: 1px solid #e3e8de;
+          box-shadow: 0 18px 32px rgba(24,36,29,.1)
+        }
+        nav:has(.nav-check:checked) .links>a {
+          order: 0;
+          grid-column: auto
+        }
+        nav:has(.nav-check:checked) .links>a {
+          width: 100%;
+          min-width: 0;
+          max-width: none;
+          height: 44px;
+          padding: 0 14px
+        }
+        nav:has(.nav-check:checked) .links .appstore-status {
+          flex: 0 0 auto;
+          align-self: flex-start;
+          height: auto;
+          gap: 4px
+        }
+        nav:has(.nav-check:checked) .links .appstore-status span {
+          position: static
+        }
+        nav:has(.nav-check:checked) .nav-toggle-bars span:nth-child(1) {
+          transform: translateY(7px) rotate(45deg)
+        }
+        nav:has(.nav-check:checked) .nav-toggle-bars span:nth-child(2) {
+          opacity: 0
+        }
+        nav:has(.nav-check:checked) .nav-toggle-bars span:nth-child(3) {
+          transform: translateY(-7px) rotate(-45deg)
+        }
+        nav:has(.nav-check:checked) .nav-toggle-open {
+          display: none
+        }
+        nav:has(.nav-check:checked) .nav-toggle-close {
+          display: inline
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a class="brand" draggable="false" href="#"><img draggable="false" src="./screenshots/app-icon-light.png" width="38" height="38" alt=""><span>Hopalot</span></a>
+      <input class="nav-check" id="nav-check" type="checkbox">
+      <label class="nav-toggle" for="nav-check"><span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text nav-toggle-open">Open menu</span><span class="nav-toggle-text nav-toggle-close">Close menu</span></label>
+      <div class="links" id="site-nav">
+        <a href="#features">Features</a>
+        <a href="#devices">Devices</a>
+        <a href="#release">Support</a>
+        <a class="legal-link" href="#privacy-policy">Privacy Policy</a>
+        <a class="legal-link" href="#terms-of-service">Terms of Service</a>
+        <div class="appstore-status">
+          <img draggable="false" src="./screenshots/appstore.jpg" alt="App Store">
+          <span>Coming soon</span>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1 class="hero-heading">Take a gamble,<br><em>with your health.</em></h1>
+          <p class="intro">Begin or continue your jump rope journey with tracking on your phone, computer, and watch. Detailed workout history for in-depth analysis of your workouts.</p>
+          <p class="small">Camera tracking on iPhone. Wrist-motion estimates on Apple Watch.</p>
+        </div>
+        <img draggable="false" class="hero-icon" src="./screenshots/app-icon-light-1024.png" width="260" height="260" alt="">
+      </section>
+      <section id="features" aria-labelledby="features-heading">
+        <div class="section-head">
+          <h2 id="features-heading">Features</h2>
+        </div>
+        <div class="features">
+
+          <article class="feature">
+            <div class="copy"><span class="number">LIVE TRACKING</span>
+              <p>Use your iPhone camera to track jumps. Set reps and sets, follow your workout time, and pause whenever you need a breather.</p>
+            </div>
+            <div class="preview">
+              <img draggable="false" src="./screenshots/live-tracking.png" alt="Live camera view of a jumper outdoors with 138 jumps and a streak of 43" loading="lazy">
+            </div>
+          </article>
+          <article class="feature">
+            <div class="copy"><span class="number">CUSTOM WORKOUTS</span>
+              <p>Shape each session around your goals with adjustable reps, sets, countdowns, rest periods, and optional challenges.</p>
+            </div>
+            <div class="preview screenshot-slideshow custom-workouts-slideshow" aria-label="Custom workout setup screenshots">
+              <img draggable="false" src="./screenshots/advanced-flow.png" alt="Advanced Flow settings for a custom workout" loading="lazy">
+              <img draggable="false" src="./screenshots/set-goal.png" alt="Set a jump rope rep and set goal" loading="lazy">
+            </div>
+          </article>
+          <article class="feature">
+            <div class="copy"><span class="number">WORKOUT HISTORY</span>
+              <p>Review completed and partial workouts, explore individual sets, and keep a record of the monsters you defeat.</p>
+            </div>
+            <div class="preview screenshot-slideshow history-slideshow" aria-label="Workout history screenshots">
+              <img draggable="false" src="./screenshots/workout-history.png" alt="Jump Rope Tracker workout history list" loading="lazy">
+              <img draggable="false" src="./screenshots/history-detail.png" alt="Detailed workout history with jumps, times, and health metrics" loading="lazy">
+              <img draggable="false" src="./screenshots/achievements.png" alt="Jump Rope Tracker achievements and earned medals" loading="lazy">
+              <img draggable="false" src="./screenshots/history-jump-pace.png" alt="Workout History summary with highest streaks and a jumps-per-minute chart" loading="lazy">
+              <img draggable="false" src="./screenshots/history-two-player.png" alt="Two-player Workout History session showing each player's jump count and workout times" loading="lazy">
+            </div>
+          </article>
+          <article class="feature">
+            <div class="copy"><span class="number">APPLE WATCH</span>
+              <p>Open the app before a jump rope session to track your heart rate throughout your workout, or start a Watch Only session with estimated wrist-motion counting, rep goals, a preparation countdown, and haptic cues.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="devices" id="devices" aria-labelledby="devices-heading">
+        <div class="section-head">
+          <h2 id="devices-heading">Compatibility</h2>
+        </div>
+        <div class="device-grid">
+          <article class="device-card">
+            <h3>Mac</h3>
+            <p>macOS</p>
+          </article>
+          <article class="device-card">
+            <h3>iPad</h3>
+            <p>iPadOS 17 - 27</p>
+          </article>
+          <article class="device-card">
+            <h3>iPhone</h3>
+            <p>iOS 17 - 27</p>
+          </article>
+          <article class="device-card">
+            <h3>Apple Watch</h3>
+            <p>watchOS</p>
+          </article>
+        </div>
+      </section>
+      <section class="cta" id="release">
+        <div>
+          <p class="eyebrow" style="color:#d8f67a">Here to help</p>
+          <h2>Support for every hop.</h2>
+        </div>
+        <a class="button" href="mailto:support@softlution.org">Contact the developer ↗</a></section>
+      <section id="privacy-policy" class="policy-card card">
+        <div class="policy-close-row"><a href="#" class="close-btn">✕ Close</a></div>
+        <div class="card-content policy-scroll-area">
+          <h2>Jump Rope Tracker — Privacy Policy</h2>
+          <h3>Overview</h3>
+          <p>This draft policy describes Jump Rope Tracker&#x27;s current data practices. The publisher&#x27;s legal name, contact email, and effective date must be added before release.</p>
+          <h3>Camera and pose tracking</h3>
+          <p>With camera permission, the app uses camera frames to estimate body landmarks and count jumps. MediaPipe processes camera input on your device. The app does not intentionally upload or save camera video. The MediaPipe SDK may send performance and usage metrics to Google; review its current privacy notice before release.</p>
+          <h3>Information stored on your device</h3>
+          <p>The app stores your chosen name, optional daily weigh-ins, workout history, goals and settings, reminders, and legal acknowledgment locally. Workout history may include jump counts, times, weight used for an estimate, estimated distance and calories, and optional nearby player results. You can export and import a SQLite backup; a file you export is controlled by where you save or share it.</p>
+          <h3>Apple Health and reminders</h3>
+          <p>If you grant permission, the app may read heart rate and workout energy information and write workout information through Apple Health. Health access is optional and controlled in device settings. If enabled, reminders use device notification permissions and settings.</p>
+          <h3>Nearby play</h3>
+          <p>If you start a nearby session, the app shares your chosen player name and live workout progress with the connected nearby device. Nearby sessions use local device connectivity. Do not use a name you do not want the other player to see.</p>
+          <h3>Advertising</h3>
+          <p>The app uses Google AdMob to show ads. Google and its partners may process device identifiers, IP address, ad interactions, and other information under their policies. The app does not intentionally send camera frames, workout history, or Health data to AdMob. Exact advertising data practices and consent requirements must be confirmed against the release SDK configuration.</p>
+          <h3>Retention and choices</h3>
+          <p>Workout history and settings stay on your device until you delete them, reset the app, or remove the app, subject to device backups. You can delete workout entries in the app, change camera, Health, and notification permissions in device settings, and stop nearby play. Exported backups must be deleted where you saved them.</p>
+          <h3>Contact and updates</h3>
+          <p>Publisher legal name, contact email, and effective date: to be completed before release. We will update this policy if data practices change and present material changes for renewed review.</p>
+        </div>
+      </section>
+      <section id="terms-of-service" class="policy-card card">
+        <div class="policy-close-row"><a href="#" class="close-btn">✕ Close</a></div>
+        <div class="card-content policy-scroll-area">
+          <h2>Jump Rope Tracker — Terms of Service</h2>
+          <h3>About these terms</h3>
+          <p>These draft terms govern your use of Jump Rope Tracker. By using the app, you agree to these terms. If you do not agree, do not use the app. The publisher&#x27;s legal name and contact information must be added before release.</p>
+          <h3>Fitness and safety</h3>
+          <p>The app provides general fitness tracking and estimates. It is not medical advice, a medical device, or a substitute for professional care. Exercise within your abilities, use a safe space, and stop if you feel pain, dizziness, or other concerning symptoms. Jump counts, calories, distance, and health measurements may be inaccurate.</p>
+          <h3>Your use</h3>
+          <p>Use the app lawfully and do not interfere with its operation. You are responsible for your device, your workouts, and any information you choose to enter or share with another nearby player.</p>
+          <h3>Data and third parties</h3>
+          <p>The Privacy Policy explains how the app handles data. The app uses third-party components for pose tracking and advertising, and may use Apple Health and local device connectivity if you choose those features. Their services may have separate terms.</p>
+          <h3>Availability and changes</h3>
+          <p>We may update, suspend, or discontinue features. We may revise these terms; material changes will be presented for renewed review and acceptance before continued use.</p>
+          <h3>Disclaimer and liability</h3>
+          <p>The app is provided as available, subject to any rights that cannot be excluded by law. To the extent permitted by applicable law, the publisher is not responsible for indirect or consequential losses arising from use of the app. Nothing here limits rights that applicable consumer law protects.</p>
+          <h3>Contact</h3>
+          <p>Publisher legal name, contact email, governing law, and effective date: to be completed before release.</p>
+        </div>
+      </section>
+      <p class="legal-note">Jump counts, distance, and calories are estimates. Apple Health features depend on permissions and available data. </p>
+    </main>
+    <footer>
+      <span><span id="footer-year"></span> Softlutions LLC</span>
+    </footer>
+    <script>
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      const resetPageScroll = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      resetPageScroll();
+      window.addEventListener("pageshow", resetPageScroll);
+      requestAnimationFrame(resetPageScroll);
+
+      const navCheck = document.getElementById("nav-check");
+      const navLinks = document.querySelector("nav .links");
+      const nav = navLinks.closest("nav");
+      const heroHeading = document.querySelector(".hero-heading");
+      const updateHeroIcon = () => {
+        const headingTop = heroHeading.getBoundingClientRect().top;
+        const navBottom = nav.getBoundingClientRect().bottom;
+        document.documentElement.classList.toggle("hero-icon-in-nav", headingTop <= navBottom + 18);
+      };
+      updateHeroIcon();
+      const heroIconLayout = new ResizeObserver(updateHeroIcon);
+      heroIconLayout.observe(nav);
+      heroIconLayout.observe(heroHeading);
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) navCheck.checked = false;
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") navCheck.checked = false;
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.matchMedia("(min-width: 751px)").matches) navCheck.checked = false;
+      });
+
+      let navScrollY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        const moved = Math.abs(y - navScrollY) > 2;
+        navScrollY = y;
+        if (moved && navCheck.checked && window.matchMedia("(max-width: 750px)").matches) navCheck.checked = false;
+        updateHeroIcon();
+      }, { passive: true });
+
+      window.addEventListener("hashchange", () => {
+        const id = location.hash.replace("#", "");
+        if (id === "privacy-policy" || id === "terms-of-service" || id === "") requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+      });
+    </script>
+  </body>
+</html>
