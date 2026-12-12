@@ -315,6 +315,15 @@
         flex-direction: column
       }
 
+      @media (min-width: 751px) {
+        .feature {
+          display: grid;
+          grid-row: span 2;
+          grid-template-rows: subgrid;
+          row-gap: 0
+        }
+      }
+
       .copy {
         padding: 32px 36px 18px
       }
@@ -612,10 +621,10 @@
       }
 
       .watch-carousel {
-        margin: 12px 24px 24px;
-        padding: 16px;
-        border-radius: 20px;
-        background: #e6e8e2
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        padding: 24px
       }
 
       .watch-slide {
@@ -936,7 +945,7 @@
             <div class="copy"><span class="number">APPLE WATCH</span>
               <p>Open the app before a jump rope session to track your heart rate throughout your workout, or start a Watch Only session with estimated wrist-motion counting, rep goals, a preparation countdown, and haptic cues.</p>
             </div>
-            <div class="watch-carousel" role="region" aria-label="Apple Watch screenshot carousel">
+            <div class="preview watch-carousel" role="region" aria-label="Apple Watch screenshot carousel">
               <div class="screenshot-slideshow">
                 <div class="watch-slide"><img draggable="false" src="./screenshots/watch-companion.png" width="416" height="496" loading="lazy" alt="Hopalot Companion screen with the Guide button and iPhone workout instructions"></div>
                 <div class="watch-slide"><img draggable="false" src="./screenshots/watch-only.png" width="416" height="496" loading="lazy" alt="Watch Only screen with Start Jumping, Goal, and Advanced Flow"></div>
