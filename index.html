@@ -284,6 +284,22 @@
         color: #69736c
       }
 
+      .rope-free {
+        padding: clamp(24px, 4vw, 44px);
+        border: 1px solid #e0e5db;
+        border-radius: 26px;
+        background: #edf2e5
+      }
+
+      .rope-free h2 {
+        margin: 0 0 12px
+      }
+
+      .rope-free p {
+        max-width: 60ch;
+        margin: 0
+      }
+
       .features {
         display: grid;
         grid-template-columns: repeat(2,1fr);
@@ -485,84 +501,6 @@
         gap: 20px
       }
 
-      .policy-card {
-        display: none;
-        background: #f6f7f3;
-        border: 0;
-        border-radius: 0;
-        padding: 20px 24px 80px;
-        margin: 0;
-        max-width: none
-      }
-
-      .policy-card:target {
-        display: block;
-        min-height: 100vh
-      }
-
-      .policy-card h2 {
-        font-size: 30px
-      }
-
-      .policy-card h3 {
-        font-size: 18px
-      }
-
-      .policy-card:target .card-content {
-        max-width: 760px;
-        margin: 0 auto
-      }
-
-      .policy-close-row {
-        text-align: right
-      }
-
-      .policy-card:target .policy-close-row {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        display: flex;
-        justify-content: flex-end;
-        max-width: 760px;
-        margin: 0 auto 8px;
-        padding: 8px 0;
-        background: #f6f7f3
-      }
-
-      .close-btn {
-        text-decoration: none;
-        font-size: 14px
-      }
-
-      .policy-card:target .close-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        height: 40px;
-        padding: 0 14px;
-        border: 1px solid #dce2d8;
-        border-radius: 10px;
-        background: #fff;
-        font-weight: 600
-      }
-
-      .policy-card:target .close-btn:hover,.policy-card:target .close-btn:focus-visible {
-        background: #111;
-        color: #fff;
-        border-color: #111
-      }
-
-      body:has(.policy-card:target) main {
-        max-width: none;
-        width: 100%;
-        margin: 0;
-        padding: 0
-      }
-
-      body:has(.policy-card:target) nav,body:has(.policy-card:target) footer,body:has(#privacy-policy:target) main>:not(#privacy-policy),body:has(#terms-of-service:target) main>:not(#terms-of-service) {
-        display: none
-      }
-
       .legal-note {
         font-size: 12px;
         max-width: 750px;
@@ -671,6 +609,47 @@
         .device-grid {
           grid-template-columns: 1fr
         }
+      }
+
+      .watch-carousel {
+        margin: 12px 24px 24px;
+        padding: 16px;
+        border-radius: 20px;
+        background: #e6e8e2
+      }
+
+      .watch-slide {
+        grid-area: 1 / 1;
+        display: grid;
+        justify-items: center;
+        padding: 4px 4px 8px
+      }
+
+      .watch-slide:not(:first-child) {
+        opacity: 0
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .watch-slide {
+          animation: watch-shot-fade 16s infinite linear
+        }
+
+        .watch-slide:nth-child(2) { animation-delay: -12s }
+        .watch-slide:nth-child(3) { animation-delay: -8s }
+        .watch-slide:nth-child(4) { animation-delay: -4s }
+      }
+
+      @keyframes watch-shot-fade {
+        0%, 21.25%, 100% { opacity: 1 }
+        25%, 96.25% { opacity: 0 }
+      }
+
+      .watch-slide img {
+        display: block;
+        width: min(220px, 100%);
+        height: auto;
+        border-radius: 22px;
+        box-shadow: 0 4px 8px #0002
       }
 
       .screenshot-slideshow {
@@ -897,8 +876,8 @@
         <a href="#features">Features</a>
         <a href="#devices">Devices</a>
         <a href="#release">Support</a>
-        <a class="legal-link" href="#privacy-policy">Privacy Policy</a>
-        <a class="legal-link" href="#terms-of-service">Terms of Service</a>
+        <a class="legal-link" href="./privacy/">Privacy Policy</a>
+        <a class="legal-link" href="./terms/">Terms of Service</a>
         <div class="appstore-status">
           <img draggable="false" src="./website-assets/appstore.jpg" alt="App Store">
           <span>Coming soon</span>
@@ -913,6 +892,10 @@
           <p class="small">Camera tracking on iPhone. Wrist-motion estimates on Apple Watch.</p>
         </div>
         <img draggable="false" class="hero-icon" src="./website-assets/app-icon-light-1024.png" width="260" height="260" alt="">
+      </section>
+      <section class="rope-free" id="rope-free" aria-labelledby="rope-free-heading">
+        <h2 id="rope-free-heading">No jump rope? No problem.</h2>
+        <p class="muted">Jump in place without a rope and get the same camera-based jump counting and workout tracking. You can also start a Watch Only workout on Apple Watch, which estimates jumps from wrist motion without your iPhone. Either option works for a small indoor space or when it’s too cold to jump outside.</p>
       </section>
       <section id="features" aria-labelledby="features-heading">
         <div class="section-head">
@@ -953,6 +936,14 @@
             <div class="copy"><span class="number">APPLE WATCH</span>
               <p>Open the app before a jump rope session to track your heart rate throughout your workout, or start a Watch Only session with estimated wrist-motion counting, rep goals, a preparation countdown, and haptic cues.</p>
             </div>
+            <div class="watch-carousel" role="region" aria-label="Apple Watch screenshot carousel">
+              <div class="screenshot-slideshow">
+                <div class="watch-slide"><img draggable="false" src="./screenshots/watch-companion.png" width="416" height="496" loading="lazy" alt="Hopalot Companion screen with the Guide button and iPhone workout instructions"></div>
+                <div class="watch-slide"><img draggable="false" src="./screenshots/watch-only.png" width="416" height="496" loading="lazy" alt="Watch Only screen with Start Jumping, Goal, and Advanced Flow"></div>
+                <div class="watch-slide"><img draggable="false" src="./screenshots/watch-workout.png" width="416" height="496" loading="lazy" alt="Active Watch workout with 432 jumps, workout times, and heart rate"></div>
+                <div class="watch-slide"><img draggable="false" src="./screenshots/watch-history.png" width="416" height="496" loading="lazy" alt="Watch workout history with synced and Watch Only sessions"></div>
+              </div>
+            </div>
           </article>
         </div>
       </section>
@@ -963,7 +954,7 @@
         <div class="device-grid">
           <article class="device-card">
             <h3>Mac</h3>
-            <p>macOS</p>
+            <p>macOS 14 - 27</p>
           </article>
           <article class="device-card">
             <h3>iPad</h3>
@@ -975,7 +966,7 @@
           </article>
           <article class="device-card">
             <h3>Apple Watch</h3>
-            <p>watchOS</p>
+            <p>watchOS 26 - 27</p>
           </article>
         </div>
       </section>
@@ -985,48 +976,6 @@
           <h2>Support for every hop.</h2>
         </div>
         <a class="button" href="mailto:support@softlution.org">Contact the developer ↗</a></section>
-      <section id="privacy-policy" class="policy-card card">
-        <div class="policy-close-row"><a href="#" class="close-btn">✕ Close</a></div>
-        <div class="card-content policy-scroll-area">
-          <h2>Jump Rope Tracker — Privacy Policy</h2>
-          <h3>Overview</h3>
-          <p>This draft policy describes Jump Rope Tracker&#x27;s current data practices. The publisher&#x27;s legal name, contact email, and effective date must be added before release.</p>
-          <h3>Camera and pose tracking</h3>
-          <p>With camera permission, the app uses camera frames to estimate body landmarks and count jumps. MediaPipe processes camera input on your device. The app does not intentionally upload or save camera video. The MediaPipe SDK may send performance and usage metrics to Google; review its current privacy notice before release.</p>
-          <h3>Information stored on your device</h3>
-          <p>The app stores your chosen name, optional daily weigh-ins, workout history, goals and settings, reminders, and legal acknowledgment locally. Workout history may include jump counts, times, weight used for an estimate, estimated distance and calories, and optional nearby player results. You can export and import a SQLite backup; a file you export is controlled by where you save or share it.</p>
-          <h3>Apple Health and reminders</h3>
-          <p>If you grant permission, the app may read heart rate and workout energy information and write workout information through Apple Health. Health access is optional and controlled in device settings. If enabled, reminders use device notification permissions and settings.</p>
-          <h3>Nearby play</h3>
-          <p>If you start a nearby session, the app shares your chosen player name and live workout progress with the connected nearby device. Nearby sessions use local device connectivity. Do not use a name you do not want the other player to see.</p>
-          <h3>Advertising</h3>
-          <p>The app uses Google AdMob to show ads. Google and its partners may process device identifiers, IP address, ad interactions, and other information under their policies. The app does not intentionally send camera frames, workout history, or Health data to AdMob. Exact advertising data practices and consent requirements must be confirmed against the release SDK configuration.</p>
-          <h3>Retention and choices</h3>
-          <p>Workout history and settings stay on your device until you delete them, reset the app, or remove the app, subject to device backups. You can delete workout entries in the app, change camera, Health, and notification permissions in device settings, and stop nearby play. Exported backups must be deleted where you saved them.</p>
-          <h3>Contact and updates</h3>
-          <p>Publisher legal name, contact email, and effective date: to be completed before release. We will update this policy if data practices change and present material changes for renewed review.</p>
-        </div>
-      </section>
-      <section id="terms-of-service" class="policy-card card">
-        <div class="policy-close-row"><a href="#" class="close-btn">✕ Close</a></div>
-        <div class="card-content policy-scroll-area">
-          <h2>Jump Rope Tracker — Terms of Service</h2>
-          <h3>About these terms</h3>
-          <p>These draft terms govern your use of Jump Rope Tracker. By using the app, you agree to these terms. If you do not agree, do not use the app. The publisher&#x27;s legal name and contact information must be added before release.</p>
-          <h3>Fitness and safety</h3>
-          <p>The app provides general fitness tracking and estimates. It is not medical advice, a medical device, or a substitute for professional care. Exercise within your abilities, use a safe space, and stop if you feel pain, dizziness, or other concerning symptoms. Jump counts, calories, distance, and health measurements may be inaccurate.</p>
-          <h3>Your use</h3>
-          <p>Use the app lawfully and do not interfere with its operation. You are responsible for your device, your workouts, and any information you choose to enter or share with another nearby player.</p>
-          <h3>Data and third parties</h3>
-          <p>The Privacy Policy explains how the app handles data. The app uses third-party components for pose tracking and advertising, and may use Apple Health and local device connectivity if you choose those features. Their services may have separate terms.</p>
-          <h3>Availability and changes</h3>
-          <p>We may update, suspend, or discontinue features. We may revise these terms; material changes will be presented for renewed review and acceptance before continued use.</p>
-          <h3>Disclaimer and liability</h3>
-          <p>The app is provided as available, subject to any rights that cannot be excluded by law. To the extent permitted by applicable law, the publisher is not responsible for indirect or consequential losses arising from use of the app. Nothing here limits rights that applicable consumer law protects.</p>
-          <h3>Contact</h3>
-          <p>Publisher legal name, contact email, governing law, and effective date: to be completed before release.</p>
-        </div>
-      </section>
       <p class="legal-note">Jump counts, distance, and calories are estimates. Apple Health features depend on permissions and available data. </p>
     </main>
     <footer>
@@ -1075,10 +1024,12 @@
         updateHeroIcon();
       }, { passive: true });
 
-      window.addEventListener("hashchange", () => {
-        const id = location.hash.replace("#", "");
-        if (id === "privacy-policy" || id === "terms-of-service" || id === "") requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
-      });
+      const openLegacyLegalLink = () => {
+        if (location.hash === "#privacy-policy") location.replace("./privacy/");
+        if (location.hash === "#terms-of-service") location.replace("./terms/");
+      };
+      openLegacyLegalLink();
+      window.addEventListener("hashchange", openLegacyLegalLink);
     </script>
   </body>
 </html>
