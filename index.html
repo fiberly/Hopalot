@@ -49,6 +49,10 @@
         padding-right: max(24px,calc((100% - 1160px)/2 + 24px))
       }
 
+      section[id] {
+        scroll-margin-top: calc(var(--site-nav-height, 112px) + 12px)
+      }
+
       nav {
         position: sticky;
         top: 0;
@@ -992,12 +996,9 @@
     </footer>
     <script>
       document.getElementById("footer-year").textContent = new Date().getFullYear();
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-      const resetPageScroll = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      resetPageScroll();
-      window.addEventListener("pageshow", resetPageScroll);
-      requestAnimationFrame(resetPageScroll);
+      // Preserve anchor navigation on direct links and reloads. A forced
+      // top-of-page reset here used to override every section-link tap.
+      if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
       const navCheck = document.getElementById("nav-check");
       const navLinks = document.querySelector("nav .links");
@@ -1010,10 +1011,28 @@
       };
       updateHeroIcon();
       const heroIconLayout = new ResizeObserver(updateHeroIcon);
+      const updateSectionScrollOffset = () => {
+        document.documentElement.style.setProperty("--site-nav-height", `${nav.getBoundingClientRect().height}px`);
+      };
       heroIconLayout.observe(nav);
       heroIconLayout.observe(heroHeading);
+      updateSectionScrollOffset();
       navLinks.addEventListener("click", (event) => {
-        if (event.target.closest("a")) navCheck.checked = false;
+        const link = event.target.closest("a[href^='#']");
+        if (!link) {
+          if (event.target.closest("a")) navCheck.checked = false;
+          return;
+        }
+        const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (!target) return;
+        event.preventDefault();
+        navCheck.checked = false;
+        history.replaceState(null, "", `${location.pathname}${location.search}${link.hash}`);
+        // Let the mobile menu collapse before measuring the sticky header.
+        setTimeout(() => {
+          updateSectionScrollOffset();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 40);
       });
 
       document.addEventListener("keydown", (event) => {
@@ -1022,6 +1041,7 @@
 
       window.addEventListener("resize", () => {
         if (window.matchMedia("(min-width: 751px)").matches) navCheck.checked = false;
+        updateSectionScrollOffset();
       });
 
       let navScrollY = window.scrollY;
