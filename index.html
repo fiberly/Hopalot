@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Hopalot</title>
-    <meta name="description" content="Meet Hopalot for iPhone, iPad and Apple Watch. Track your workouts, build a streak, and see your progress.">
+    <meta name="description" content="Meet Hopalot for iPhone, iPad, and Apple Watch. Track your workouts, build a streak, and see your progress.">
     <style>
       * {
         box-sizing: border-box
@@ -124,7 +124,6 @@
           box-shadow: 0 8px 28px #0002
         }
         nav .brand { --brand-color: #fff }
-        nav .appstore-status img { filter: grayscale(1); clip-path: inset(0.5px round 7px); }
       }
 
       .brand span {
@@ -207,7 +206,7 @@
         display: block;
         width: 120px;
         height: 40px;
-        border-radius: 5px;
+        clip-path: inset(0.5px round 7px);
         filter: grayscale(1) opacity(.55)
       }
 
@@ -893,8 +892,8 @@
         <a href="#features">Features</a>
         <a href="#devices">Devices</a>
         <a href="#release">Support</a>
-        <a class="legal-link" href="./privacy/">Privacy Policy</a>
-        <a class="legal-link" href="./terms/">Terms of Service</a>
+        <a class="legal-link" href="./privacy/index.html">Privacy Policy</a>
+        <a class="legal-link" href="./terms/index.html">Terms of Service</a>
         <div class="appstore-status">
           <img draggable="false" src="./website-assets/appstore.jpg" alt="App Store">
           <span>Coming soon</span>
@@ -905,7 +904,7 @@
       <section class="hero">
         <div class="hero-copy">
           <h1 class="hero-heading">Take a gamble,<br><em>with your health.</em></h1>
-          <p class="intro">Begin or continue your jump rope journey with tracking on your iPhone, iPad and or Apple Watch. Detailed workout history for in-depth analysis of your workouts.</p>
+          <p class="intro">Begin or continue your jump rope journey with tracking on your iPhone, iPad, or Apple Watch. Detailed workout history for in-depth analysis of your workouts.</p>
           <p class="small">Camera tracking on iPhone and iPad. Wrist-motion estimates on Apple Watch.</p>
         </div>
         <img draggable="false" class="hero-icon" src="./website-assets/app-icon-light-1024.png" width="260" height="260" alt="">
@@ -1020,10 +1019,7 @@
       updateSectionScrollOffset();
       navLinks.addEventListener("click", (event) => {
         const link = event.target.closest("a[href^='#']");
-        if (!link) {
-          if (event.target.closest("a")) navCheck.checked = false;
-          return;
-        }
+        if (!link) return;
         const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
         if (!target) return;
         event.preventDefault();
@@ -1055,8 +1051,8 @@
       }, { passive: true });
 
       const openLegacyLegalLink = () => {
-        if (location.hash === "#privacy-policy") location.replace("./privacy/");
-        if (location.hash === "#terms-of-service") location.replace("./terms/");
+        if (location.hash === "#privacy-policy") location.replace("./privacy/index.html");
+        if (location.hash === "#terms-of-service") location.replace("./terms/index.html");
       };
       openLegacyLegalLink();
       window.addEventListener("hashchange", openLegacyLegalLink);
