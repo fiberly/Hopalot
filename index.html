@@ -15,11 +15,36 @@
         overscroll-behavior-y: none
       }
 
+      :root {
+        color-scheme: light dark;
+        --paper: #edf5f6;
+        --ink: #092f39;
+        --muted: #43616b;
+        --rule: #c3d8dc;
+        --accent: #00636b;
+        --wash: #d7ebee;
+        --card: #fff;
+        --nav: rgba(237,245,246,.92);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #071f28;
+          --ink: #effbff;
+          --muted: #a0c1ca;
+          --rule: #28505c;
+          --accent: #72e0d5;
+          --wash: #103742;
+          --card: #0c2c37;
+          --nav: rgba(7,31,40,.94);
+        }
+      }
+
       body {
         margin: 0;
         overscroll-behavior-y: none;
-        background: #f6f7f3;
-        color: #18241d;
+        background: var(--paper);
+        color: var(--ink);
         font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
         line-height: 1.65
       }
@@ -61,14 +86,15 @@
         justify-content: space-between;
         align-items: center;
         gap: 24px;
-        background: linear-gradient(135deg,rgba(255,255,255,.82),rgba(246,247,243,.76));
+        background: var(--nav);
         backdrop-filter: blur(22px) saturate(150%);
         -webkit-backdrop-filter: blur(22px) saturate(150%);
         border-bottom: 1px solid rgba(255,255,255,.7);
-        box-shadow: 0 8px 28px rgba(24,36,29,.06),inset 0 1px 0 rgba(255,255,255,.85)
+        box-shadow: 0 8px 28px rgba(9,47,57,.06),inset 0 1px 0 rgba(255,255,255,.85)
       }
 
       .brand {
+        --brand-color: var(--ink);
         display: inline-flex;
         align-items: center;
         gap: 10px;
@@ -85,6 +111,20 @@
         border-radius: 9px;
         opacity: 0;
         transform: translateY(7px) scale(.82)
+      }
+
+      nav .brand, nav .brand span {
+        color: var(--brand-color);
+        -webkit-text-fill-color: currentColor
+      }
+
+      @media (prefers-color-scheme: dark) {
+        nav {
+          border-bottom-color: #ffffff24;
+          box-shadow: 0 8px 28px #0002
+        }
+        nav .brand { --brand-color: #fff }
+        nav .appstore-status img { filter: grayscale(1) }
       }
 
       .brand span {
@@ -129,17 +169,17 @@
         min-width: 120px;
         min-height: 40px;
         padding: 0 12px;
-        border: 1px solid #dce2d8;
+        border: 1px solid var(--rule);
         border-radius: 10px;
-        background: #fff;
-        color: #18241d;
+        background: var(--card);
+        color: var(--ink);
         transition: background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease
       }
 
       .links>a:hover,.links>a:focus-visible {
-        background: #111;
+        background: #005862;
         color: #fff;
-        border-color: #111;
+        border-color: #005862;
         transform: translateY(-1px)
       }
 
@@ -151,7 +191,7 @@
         align-items: center;
         width: 120px;
         height: 40px;
-        color: #4b524c;
+        color: var(--muted);
         font-size: 12px;
         line-height: 1.25
       }
@@ -221,7 +261,7 @@
         width: min(65%, 260px);
         height: auto;
         border-radius: 23%;
-        box-shadow: 0 10px 24px #20331d30
+        box-shadow: 0 10px 24px #092f3930
       }
 
       .hero-icon-in-nav .hero-icon {
@@ -234,7 +274,7 @@
         font-size: 12px;
         letter-spacing: 2px;
         font-weight: 700;
-        color: #617347
+        color: var(--accent)
       }
 
       h1 {
@@ -247,18 +287,18 @@
 
       h1 em {
         font-style: normal;
-        color: #65832d
+        color: var(--accent)
       }
 
       .intro {
         font-size: 19px;
-        color: #647067;
+        color: var(--muted);
         max-width: 490px
       }
 
       .button {
         display: inline-flex;
-        background: #1c2d23;
+        background: #0b414d;
         color: white;
         padding: 15px 24px;
         border-radius: 12px;
@@ -269,7 +309,7 @@
 
       .small {
         font-size: 12px;
-        color: #69736c
+        color: var(--muted)
       }
 
       .section-head {
@@ -285,14 +325,14 @@
       }
 
       .muted {
-        color: #69736c
+        color: var(--muted)
       }
 
       .rope-free {
         padding: clamp(24px, 4vw, 44px);
-        border: 1px solid #e0e5db;
+        border: 1px solid var(--rule);
         border-radius: 26px;
-        background: #edf2e5
+        background: var(--wash)
       }
 
       .rope-free h2 {
@@ -311,9 +351,9 @@
       }
 
       .feature {
-        border: 1px solid #e0e5db;
+        border: 1px solid var(--rule);
         border-radius: 26px;
-        background: white;
+        background: var(--card);
         overflow: hidden;
         display: flex;
         flex-direction: column
@@ -335,7 +375,7 @@
       .number {
         font-size: 12px;
         letter-spacing: 2px;
-        color: #74825c;
+        color: var(--accent);
         font-weight: 700
       }
 
@@ -346,13 +386,13 @@
       }
 
       .feature p {
-        color: #69736c;
+        color: var(--muted);
         margin: 8px 0
       }
 
       .preview {
         margin: 12px 24px 0;
-        background: #edf0e6;
+        background: var(--wash);
         border-radius: 20px 20px 0 0;
         padding: 24px 24px 0;
         text-align: center;
@@ -394,7 +434,7 @@
         margin: 0;
         border: 9px solid #101010;
         border-radius: 38px;
-        background: #f4f5f1;
+        background: var(--paper);
         box-shadow: 0 12px 28px #0003;
         flex: 0 1 195px
       }
@@ -432,40 +472,38 @@
         box-shadow: 0 14px 30px #0004
       }
 
-      .custom-workouts-preview {
-        height: auto;
+      .app-store-preview {
+        padding: 0;
+        max-height: none;
         min-height: 0;
-        max-height: none;
-        padding: 20px 20px 24px;
-        overflow: visible;
-        align-items: center
+        background: #f6f6f6
       }
 
-      .custom-workouts-preview img {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        object-fit: contain;
-        border-radius: 18px;
-        box-shadow: 0 10px 24px #0002
+      .app-store-preview img {
+        width: min(300px, 100%);
+        border-radius: 0;
+        box-shadow: none
       }
 
-      .feature:nth-child(2) .preview {
-        background: #e5eaf0
+      /* The phone artwork ends mid-shadow. Fade only the margin beyond the bezel. */
+      .paired-slideshow img {
+        --shadow-start: 94%;
+        -webkit-mask-image: linear-gradient(to right, black var(--shadow-start), transparent);
+        mask-image: linear-gradient(to right, black var(--shadow-start), transparent)
       }
 
-      .feature:nth-child(3) .preview {
-        background: #f2eada
+      .paired-slideshow img[src$="/set-goal.png"] {
+        --shadow-start: 92%
       }
 
-      .feature:nth-child(4) .preview {
-        background: #e6e8e2
+      .paired-slideshow img[src$="/live-tracking.png"],
+      .paired-slideshow img[src$="/watch-companion-session.png"] {
+        --shadow-start: 97%
       }
 
       .caption {
         font-size: 11px;
-        color: #7c8378;
+        color: var(--muted);
         text-align: center;
         margin: 10px
       }
@@ -474,7 +512,7 @@
         margin: 80px 0 30px;
         padding: 55px;
         border-radius: 28px;
-        background: #1c2d23;
+        background: #0b414d;
         color: white;
         display: flex;
         justify-content: space-between;
@@ -483,29 +521,29 @@
       }
 
       .cta p {
-        color: #c2cdbf
+        color: #cce2e8
       }
 
       .cta .button {
-        background: #d8f67a;
-        color: #1c2d23;
+        background: #86ede0;
+        color: #0b414d;
         white-space: nowrap;
         transition: background-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease
       }
 
       .cta .button:hover,.cta .button:focus-visible {
-        background: #fff;
-        color: #111;
+        background: var(--card);
+        color: var(--ink);
         transform: translateY(-2px);
         box-shadow: 0 8px 22px rgba(0,0,0,.2)
       }
 
       footer {
-        border-top: 1px solid #dfe4d9;
+        border-top: 1px solid var(--rule);
         display: flex;
         justify-content: space-between;
         font-size: 12px;
-        color: #69736c;
+        color: var(--muted);
         gap: 24px
       }
 
@@ -517,13 +555,13 @@
       .legal-note {
         font-size: 12px;
         max-width: 750px;
-        color: #7b837a;
+        color: var(--muted);
         margin: 25px auto;
         text-align: center
       }
 
       a:focus-visible {
-        outline: 3px solid #769a38;
+        outline: 3px solid var(--accent);
         outline-offset: 5px
       }
 
@@ -578,8 +616,8 @@
 
       .device-card {
         padding: 28px 20px;
-        background: white;
-        border: 1px solid #e0e5db;
+        background: var(--card);
+        border: 1px solid var(--rule);
         border-radius: 22px;
         text-align: center
       }
@@ -592,7 +630,7 @@
 
       .device-card p {
         font-size: 13px;
-        color: #69736c;
+        color: var(--muted);
         margin: 0
       }
 
@@ -624,100 +662,66 @@
         }
       }
 
-      .watch-carousel {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: center;
-        padding: 24px
-      }
-
-      .watch-slide {
-        grid-area: 1 / 1;
-        display: grid;
-        justify-items: center;
-        padding: 4px 4px 8px
-      }
-
-      .watch-slide:not(:first-child) {
-        opacity: 0
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        .watch-slide {
-          animation: watch-shot-fade 16s infinite linear
-        }
-
-        .watch-slide:nth-child(2) { animation-delay: -12s }
-        .watch-slide:nth-child(3) { animation-delay: -8s }
-        .watch-slide:nth-child(4) { animation-delay: -4s }
-      }
-
-      @keyframes watch-shot-fade {
-        0%, 21.25%, 100% { opacity: 1 }
-        25%, 96.25% { opacity: 0 }
-      }
-
-      .watch-slide img {
-        display: block;
-        width: min(220px, 100%);
-        height: auto;
-        border-radius: 22px;
-        box-shadow: 0 4px 8px #0002
-      }
-
       .screenshot-slideshow {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         justify-items: center;
+        align-items: center
       }
 
-      .screenshot-slideshow img {
-        grid-area: 1 / 1;
-      }
-
-      .history-slideshow img:not(:first-child) {
-        opacity: 0;
+      .watch-carousel img {
+        width: min(410px, 100%)
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        .history-slideshow img {
-          animation: history-shot-fade 20s infinite linear;
+        .screenshot-slideshow img {
+          grid-area: 1 / 1
         }
 
-        .history-slideshow img:nth-child(2) { animation-delay: -16s }
-        .history-slideshow img:nth-child(3) { animation-delay: -12s }
-        .history-slideshow img:nth-child(4) { animation-delay: -8s }
-        .history-slideshow img:nth-child(5) { animation-delay: -4s }
+        .paired-slideshow img:first-child {
+          animation: base-preview 10s infinite step-end
+        }
+
+        .paired-slideshow img + img {
+          animation: alternate-preview 10s infinite ease-in-out
+        }
+
+        .watch-carousel img {
+          animation: watch-shot-fade 20s infinite linear
+        }
+
+        .watch-carousel img:nth-child(2) { animation-delay: -16s }
+        .watch-carousel img:nth-child(3) { animation-delay: -12s }
+        .watch-carousel img:nth-child(4) { animation-delay: -8s }
+        .watch-carousel img:nth-child(5) { animation-delay: -4s }
       }
 
-      @keyframes history-shot-fade {
+      /* Keep the first shadow from showing through the second slide. */
+      @keyframes base-preview {
+        0%, 94% { opacity: 1 }
+        50% { opacity: 0 }
+      }
+
+      @keyframes alternate-preview {
+        0%, 44%, 100% { opacity: 0 }
+        50%, 94% { opacity: 1 }
+      }
+
+      @keyframes watch-shot-fade {
         0%, 17%, 100% { opacity: 1 }
         20%, 97% { opacity: 0 }
       }
 
-      .custom-workouts-slideshow img:nth-child(2) {
-        opacity: 0;
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        .custom-workouts-slideshow img {
-          animation: shot-fade-two 8s infinite;
+      @media (prefers-reduced-motion: reduce) {
+        .screenshot-slideshow {
+          grid-auto-flow: column;
+          grid-auto-columns: 100%;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory
         }
 
-        .custom-workouts-slideshow img:nth-child(2) {
-          animation-delay: 4s;
-        }
-      }
-
-      @keyframes shot-fade-two {
-        0%,6% {
-          opacity: 0
-        }
-        12%,40% {
-          opacity: 1
-        }
-        47%,100% {
-          opacity: 0
+        .screenshot-slideshow img {
+          scroll-snap-align: center
         }
       }
 
@@ -747,21 +751,21 @@
         height: 40px;
         margin: 0;
         padding: 0;
-        border: 1px solid #dce2d8;
+        border: 1px solid var(--rule);
         border-radius: 10px;
-        background: #fff;
-        color: #18241d;
+        background: var(--card);
+        color: var(--ink);
         cursor: pointer
       }
 
       .nav-toggle:hover {
-        background: #111;
+        background: #005862;
         color: #fff;
-        border-color: #111
+        border-color: #005862
       }
 
       .nav-check:focus-visible+.nav-toggle {
-        outline: 3px solid #769a38;
+        outline: 3px solid var(--accent);
         outline-offset: 5px
       }
 
@@ -838,9 +842,9 @@
           width: auto;
           margin: 0;
           padding: 8px max(24px,calc((100% - 1160px)/2 + 24px)) 16px;
-          background: #f6f7f3;
-          border-bottom: 1px solid #e3e8de;
-          box-shadow: 0 18px 32px rgba(24,36,29,.1)
+          background: var(--paper);
+          border-bottom: 1px solid var(--rule);
+          box-shadow: 0 18px 32px rgba(9,47,57,.1)
         }
         nav:has(.nav-check:checked) .links>a {
           order: 0;
@@ -920,42 +924,39 @@
             <div class="copy"><span class="number">LIVE TRACKING</span>
               <p>Use your iPhone camera to track jumps. Set reps and sets, follow your workout time, and pause whenever you need a breather.</p>
             </div>
-            <div class="preview">
-              <img draggable="false" src="./screenshots/live-tracking.png" alt="Live camera view of a jumper outdoors with 138 jumps and a streak of 43" loading="lazy">
+            <div class="preview app-store-preview screenshot-slideshow paired-slideshow" role="group" aria-label="Live tracking screenshots">
+              <img draggable="false" src="./screenshots/live-tracking.png" width="1206" height="2622" alt="Live camera view of a jumper outdoors with 138 jumps and a streak of 43" loading="lazy">
+              <img draggable="false" src="./screenshots/watch-companion-session.png" width="1206" height="2622" alt="Apple Watch and iPhone showing the same 138-jump session, with heart rate on the watch" loading="lazy">
             </div>
           </article>
           <article class="feature">
             <div class="copy"><span class="number">CUSTOM WORKOUTS</span>
               <p>Shape each session around your goals with adjustable reps, sets, countdowns, rest periods, and optional challenges.</p>
             </div>
-            <div class="preview screenshot-slideshow custom-workouts-slideshow" aria-label="Custom workout setup screenshots">
-              <img draggable="false" src="./screenshots/advanced-flow.png" alt="Advanced Flow settings for a custom workout" loading="lazy">
-              <img draggable="false" src="./screenshots/set-goal.png" alt="Set a jump rope rep and set goal" loading="lazy">
+            <div class="preview app-store-preview screenshot-slideshow paired-slideshow" role="group" aria-label="Custom workout screenshots">
+              <img draggable="false" src="./screenshots/advanced-flow.png" width="1206" height="2622" alt="Advanced Flow settings for Jump Break, monsters, timed challenges, and rest between sets" loading="lazy">
+              <img draggable="false" src="./screenshots/set-goal.png" width="1206" height="2622" alt="Set a goal of two sets of 25 jumps for the next session" loading="lazy">
             </div>
           </article>
           <article class="feature">
             <div class="copy"><span class="number">WORKOUT HISTORY</span>
               <p>Review completed and partial workouts, explore individual sets, and keep a record of the monsters you defeat.</p>
             </div>
-            <div class="preview screenshot-slideshow history-slideshow" aria-label="Workout history screenshots">
-              <img draggable="false" src="./screenshots/workout-history.png" alt="Hopalot workout history list" loading="lazy">
-              <img draggable="false" src="./screenshots/history-detail.png" alt="Detailed workout history with jumps, times, and health metrics" loading="lazy">
-              <img draggable="false" src="./screenshots/achievements.png" alt="Hopalot achievements and earned medals" loading="lazy">
-              <img draggable="false" src="./screenshots/history-jump-pace.png" alt="Workout History summary with highest streaks and a jumps-per-minute chart" loading="lazy">
-              <img draggable="false" src="./screenshots/history-two-player.png" alt="Two-player Workout History session showing each player's jump count and workout times" loading="lazy">
+            <div class="preview app-store-preview screenshot-slideshow paired-slideshow" role="group" aria-label="Workout history screenshots">
+              <img draggable="false" src="./screenshots/history-detail.png" width="1206" height="2622" alt="Workout details for two combined sessions with 3,000 jumps and a maximum streak of 750" loading="lazy">
+              <img draggable="false" src="./screenshots/workout-history.png" width="1206" height="2622" alt="Workout history summary showing current and highest streaks and a monthly activity calendar" loading="lazy">
             </div>
           </article>
           <article class="feature">
             <div class="copy"><span class="number">APPLE WATCH</span>
               <p>Open the app before a jump rope session to track your heart rate throughout your workout, or start a Watch Only session with estimated wrist-motion counting, rep goals, a preparation countdown, and haptic cues.</p>
             </div>
-            <div class="preview watch-carousel" role="region" aria-label="Apple Watch screenshot carousel">
-              <div class="screenshot-slideshow">
-                <div class="watch-slide"><img draggable="false" src="./screenshots/watch-companion.png" width="416" height="496" loading="lazy" alt="Hopalot Companion screen with the Guide button and iPhone workout instructions"></div>
-                <div class="watch-slide"><img draggable="false" src="./screenshots/watch-only.png" width="416" height="496" loading="lazy" alt="Watch Only screen with Start Jumping, Goal, and Advanced Flow"></div>
-                <div class="watch-slide"><img draggable="false" src="./screenshots/watch-workout.png" width="416" height="496" loading="lazy" alt="Active Watch workout with 432 jumps, workout times, and heart rate"></div>
-                <div class="watch-slide"><img draggable="false" src="./screenshots/watch-history.png" width="416" height="496" loading="lazy" alt="Watch workout history with synced and Watch Only sessions"></div>
-              </div>
+            <div class="preview app-store-preview screenshot-slideshow watch-carousel" role="region" aria-label="Apple Watch screenshot carousel">
+              <img draggable="false" src="./screenshots/watch-workout.png" width="422" height="514" loading="lazy" alt="Active Watch Only session with 175 jumps, a streak of 22, and a heart rate of 115 BPM">
+              <img draggable="false" src="./screenshots/watch-goal.png" width="422" height="514" loading="lazy" alt="Apple Watch goal of two sets of 25 jumps">
+              <img draggable="false" src="./screenshots/watch-advanced-flow.png" width="422" height="514" loading="lazy" alt="Advanced Flow settings with a 10-second cool-down between sets">
+              <img draggable="false" src="./screenshots/watch-history.png" width="422" height="514" loading="lazy" alt="October workout history on Apple Watch with several 750-jump sessions">
+              <img draggable="false" src="./screenshots/watch-details.png" width="422" height="514" loading="lazy" alt="Watch workout details with total time, jumps per minute, and average heart rate">
             </div>
           </article>
         </div>
@@ -985,7 +986,7 @@
       </section>
       <section class="cta" id="release">
         <div>
-          <p class="eyebrow" style="color:#d8f67a">Here to help</p>
+          <p class="eyebrow" style="color:#86ede0">Here to help</p>
           <h2>Support for every hop.</h2>
         </div>
         <a class="button" href="mailto:support@softlution.org">Contact the developer ↗</a></section>
