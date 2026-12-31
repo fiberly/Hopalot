@@ -510,14 +510,18 @@
       }
 
       /* The phone artwork ends mid-shadow. Fade only the margin beyond the bezel. */
-      .paired-slideshow img {
+      .paired-slideshow img, .workout-slideshow img {
         --shadow-start: 94%;
         -webkit-mask-image: linear-gradient(to right, black var(--shadow-start), transparent);
         mask-image: linear-gradient(to right, black var(--shadow-start), transparent)
       }
 
-      .paired-slideshow img[src$="/set-goal.png"] {
+      .workout-slideshow img[src$="/set-goal.png"] {
         --shadow-start: 92%
+      }
+
+      .paired-slideshow img[src$="/workout-history.png"] {
+        width: min(420px, 100%)
       }
 
       .paired-slideshow img[src$="/live-tracking.png"],
@@ -702,6 +706,13 @@
           grid-area: 1 / 1
         }
 
+        .workout-slideshow img {
+          animation: workout-slide 15s infinite ease-in-out
+        }
+
+        .workout-slideshow img:nth-child(2) { animation-delay: -10s }
+        .workout-slideshow img:nth-child(3) { animation-delay: -5s }
+
         .paired-slideshow img:first-child {
           animation: base-preview 10s infinite step-end
         }
@@ -729,6 +740,11 @@
       @keyframes alternate-preview {
         0%, 44%, 100% { opacity: 0 }
         50%, 94% { opacity: 1 }
+      }
+
+      @keyframes workout-slide {
+        0%, 29%, 100% { opacity: 1 }
+        33.333%, 95.667% { opacity: 0 }
       }
 
       @keyframes watch-shot-fade {
@@ -956,11 +972,12 @@
           </article>
           <article class="feature">
             <div class="copy"><span class="number">CUSTOM WORKOUTS</span>
-              <p>Shape each session around your goals with adjustable reps, sets, countdowns, rest periods, and optional challenges.</p>
+              <p>Shape each session around your goals with adjustable reps, sets, countdowns, rest periods, and optional challenges. Play against friends or nearby players in Two-Player mode, or team up to reach a shared goal.</p>
             </div>
-            <div class="preview app-store-preview screenshot-slideshow paired-slideshow" role="group" aria-label="Custom workout screenshots">
+            <div class="preview app-store-preview screenshot-slideshow workout-slideshow" role="group" aria-label="Custom workout screenshots">
               <img draggable="false" src="./screenshots/advanced-flow.png" width="1206" height="2622" alt="Advanced Flow settings for Jump Break, monsters, timed challenges, and rest between sets" loading="lazy">
               <img draggable="false" src="./screenshots/set-goal.png" width="1206" height="2622" alt="Set a goal of two sets of 25 jumps for the next session" loading="lazy">
+              <img draggable="false" src="./screenshots/two-player.png" width="1206" height="2622" alt="Two-Player settings for Nearby and Remote play, with Independent, Jump Together, and One Screen options" loading="lazy">
             </div>
           </article>
           <article class="feature">
@@ -969,7 +986,7 @@
             </div>
             <div class="preview app-store-preview screenshot-slideshow paired-slideshow" role="group" aria-label="Workout history screenshots">
               <img draggable="false" src="./screenshots/history-detail.png" width="1206" height="2622" alt="Workout details for two combined sessions with 3,000 jumps and a maximum streak of 750" loading="lazy">
-              <img draggable="false" src="./screenshots/workout-history.png" width="1206" height="2622" alt="Workout history summary showing current and highest streaks and a monthly activity calendar" loading="lazy">
+              <img draggable="false" src="./screenshots/workout-history.png" width="2426" height="3761" alt="Workout History summary with a monthly activity calendar and an average workout length chart" loading="lazy">
             </div>
           </article>
           <article class="feature">
