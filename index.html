@@ -378,7 +378,7 @@
         font-weight: 700
       }
 
-      .feature h3 {
+      .feature h3:not(.number) {
         font-size: 26px;
         letter-spacing: -.8px;
         margin: 10px 0
@@ -387,6 +387,31 @@
       .feature p {
         color: var(--muted);
         margin: 8px 0
+      }
+
+      .feature.motion-tracking {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        justify-self: center;
+        display: block;
+        width: 100%;
+        text-align: center
+      }
+
+      @media (min-width: 751px) {
+        .feature.motion-tracking {
+          width: calc((100% - 24px) / 2)
+        }
+      }
+
+      .motion-tracking .copy {
+        padding-block: 30px
+      }
+
+      .motion-tracking svg {
+        display: block;
+        margin: 0 auto 16px;
+        color: var(--accent)
       }
 
       .preview {
@@ -905,13 +930,14 @@
         <div class="hero-copy">
           <h1 class="hero-heading">Take a gamble,<br><em>with your health.</em></h1>
           <p class="intro">Begin or continue your jump rope journey with tracking on your iPhone, iPad, or Apple Watch. Detailed workout history for in-depth analysis of your workouts.</p>
-          <p class="small">Camera tracking on iPhone and iPad. Wrist-motion estimates on Apple Watch.</p>
+          <p class="small">Camera tracking estimates on iPhone and iPad. Wrist-motion tracking estimates on Apple Watch. Headphone Motion requires compatible headphones and Hopalot Pro.</p>
+          <p class="small">Hopalot is free to use. Additional features are available through Hopalot Pro with an optional seven-day free trial and a one-time lifetime purchase.</p>
         </div>
         <img draggable="false" class="hero-icon" src="./website-assets/app-icon-light-1024.png" width="260" height="260" alt="">
       </section>
       <section class="rope-free" id="rope-free" aria-labelledby="rope-free-heading">
         <h2 id="rope-free-heading">No jump rope? No problem.</h2>
-        <p class="muted">Jump in place without a rope and get the same camera-based jump counting and workout tracking. You can also start a Watch Only workout on Apple Watch, which estimates jumps from wrist motion without your iPhone. Either option works for a small indoor space or when it’s too cold to jump outside.</p>
+        <p class="muted">Jump in place without a rope and get the same camera-based or motion jump counting and workout tracking. You can also start a Watch Only workout on Apple Watch, that estimates jumps from wrist motion without your iPhone. Either option works for a small indoor space or when it’s too cold to jump outside.</p>
       </section>
       <section id="features" aria-labelledby="features-heading">
         <div class="section-head">
@@ -956,6 +982,18 @@
               <img draggable="false" src="./screenshots/watch-advanced-flow.png" width="422" height="514" loading="lazy" alt="Advanced Flow settings with a 10-second cool-down between sets">
               <img draggable="false" src="./screenshots/watch-history.png" width="422" height="514" loading="lazy" alt="October workout history on Apple Watch with several 750-jump sessions">
               <img draggable="false" src="./screenshots/watch-details.png" width="422" height="514" loading="lazy" alt="Watch workout details with total time, jumps per minute, and average heart rate">
+            </div>
+          </article>
+          <article class="feature motion-tracking" aria-labelledby="motion-heading">
+            <div class="copy">
+              <svg width="90" height="34" viewBox="0 0 90 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10a6 6 0 0 1 6-6h2a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4H8v13a2.5 2.5 0 0 1-5 0ZM11 8v3"/>
+                <path transform="translate(34 0) scale(-1 1)" d="M3 10a6 6 0 0 1 6-6h2a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4H8v13a2.5 2.5 0 0 1-5 0ZM11 8v3"/>
+                <rect x="68" y="2" width="19" height="30" rx="4"/>
+                <path d="M75 6h5m-5 22h5"/>
+              </svg>
+              <h3 class="number" id="motion-heading">HEADPHONES AND PHONE MOTION TRACKING</h3>
+              <p>Use Phone Motion for free with your iPhone in a snug pocket or waist belt. With Hopalot Pro, pair motion-sensing headphones with your iPhone or iPad and leave the device nearby.</p>
             </div>
           </article>
         </div>
@@ -1004,6 +1042,7 @@
       const navLinks = document.querySelector("nav .links");
       const nav = navLinks.closest("nav");
       const heroHeading = document.querySelector(".hero-heading");
+      // Move the hero icon into the navigation bar when its heading reaches the sticky header.
       const updateHeroIcon = () => {
         const headingTop = heroHeading.getBoundingClientRect().top;
         const navBottom = nav.getBoundingClientRect().bottom;
@@ -1011,6 +1050,7 @@
       };
       updateHeroIcon();
       const heroIconLayout = new ResizeObserver(updateHeroIcon);
+      // Keep anchor destinations visible below the navigation bar as its height changes.
       const updateSectionScrollOffset = () => {
         document.documentElement.style.setProperty("--site-nav-height", `${nav.getBoundingClientRect().height}px`);
       };
@@ -1050,6 +1090,7 @@
         updateHeroIcon();
       }, { passive: true });
 
+      // Route links from older versions of the site to the current legal pages.
       const openLegacyLegalLink = () => {
         if (location.hash === "#privacy-policy") location.replace("./privacy/index.html");
         if (location.hash === "#terms-of-service") location.replace("./terms/index.html");
